@@ -1,38 +1,198 @@
+/* App background with dynamic image */
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-family: "Poppins", sans-serif;
+  padding: 20px;
+  transition: background-image 0.8s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
 }
 
-.App-link {
-  color: #61dafb;
+/* Optional overlay for better readability */
+.App::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(74, 26, 186, 0.4); /* dark overlay */
+  z-index: 0;
+  border-radius: inherit;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Glassmorphism card */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 225, 0, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  color: #ff090e;
+  max-width: 650px;
+  box-shadow: 0 8px 32px rgb(0, 110, 228);
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.title {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Quote styling */
+.thought {
+  font-size: 1.6rem;
+  font-style: italic;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* Author */
+.author {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #ffe082;
+}
+
+/* Button styling */
+.btn {
+  background: linear-gradient(45deg, #ff6ec4, #7873f5);
+  color: rgb(237, 19, 19);
+  font-size: 1.2rem;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 5px 15px rgba(153, 20, 20, 0.3);
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(245, 38, 38, 0.869);
+}
+
+/* Fade-in animation for quotes */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.App {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+  padding: 20px;
+  transition: background-image 0.8s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* Overlay for readability */
+.overlay {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(167, 34, 34, 0.4);
+  z-index: 0;
+}
+
+/* Glassmorphism card */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(172, 21, 21, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  color: #fff;
+  max-width: 650px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(192, 28, 28, 0.6);
+}
+
+.thought {
+  font-size: 1.5rem;
+  font-style: italic;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.author {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #ffe082;
+}
+
+/* Button */
+.btn {
+  background: linear-gradient(45deg, #0ea5e6, #adcf17);
+  color: rgb(227, 26, 26);
+  font-size: 1.2rem;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 5px 15px rgba(64, 10, 210, 0.3);
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(20, 218, 132, 0.5);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Fade-in */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading text */
+.loading {
+  font-size: 1.2rem;
+  color: #1eee0f;
+  font-style: italic;
 }
